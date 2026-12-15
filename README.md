@@ -2,13 +2,13 @@
 
 Explore a miniature home lab built in Blender. Pick a device to see its readings, follow an alert to a report, or compare six hours of CPU usage.
 
-**[Download the offline demo](https://github.com/Morlock52/maze-observatory-demo/releases/latest/download/Maze-Observatory.html)** · [Release notes](https://github.com/Morlock52/maze-observatory-demo/releases/latest)
+**[Open the interactive demo](https://morlock52.github.io/maze-observatory-demo/)** · [Download for offline use](https://github.com/Morlock52/maze-observatory-demo/releases/latest/download/Maze-Observatory.html) · [Release notes](https://github.com/Morlock52/maze-observatory-demo/releases/latest)
 
 ![A miniature network router, two server racks and a storage array](observatory.webp)
 
 ## Try it
 
-Open the downloaded HTML file in a browser. All devices, alerts and measurements are fictional. The demo runs locally without a login or a monitoring service.
+Follow the demo link above or open the downloaded HTML file in a browser. All devices, alerts and measurements are fictional. The demo runs locally without a login or a monitoring service.
 
 1. Choose **Archive capacity** to see how 68 GiB of free space compares with the 100 GiB reserve.
 2. Choose **Probes passing** to find the failed DNS check. Select **View report** to compare the results.
