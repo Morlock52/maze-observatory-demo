@@ -1,26 +1,34 @@
 # Maze Observatory
 
-Explore a miniature home lab built in Blender. Pick a device to see its readings, follow an alert to a report, or compare six hours of CPU usage.
+**[Explore all 23 tabs](https://morlock52.github.io/maze-observatory-demo/)** · [Download the offline dashboard](https://github.com/Morlock52/maze-observatory-demo/releases/latest/download/Maze-Observatory.html) · [Release notes](https://github.com/Morlock52/maze-observatory-demo/releases/latest)
 
-**[Open the interactive demo](https://morlock52.github.io/maze-observatory-demo/)** · [Download for offline use](https://github.com/Morlock52/maze-observatory-demo/releases/latest/download/Maze-Observatory.html) · [Release notes](https://github.com/Morlock52/maze-observatory-demo/releases/latest)
+An interactive home lab dashboard with an original Blender miniature, animated charts and a fictional snapshot at 09:30. Select a device to inspect its measurements. Open **All pages** to switch views or press **⌘ K** or **Ctrl K** to search.
 
-![A miniature network router, two server racks and a storage array](observatory.webp)
+[![Miniature router, server racks and storage array](observatory.webp)](https://morlock52.github.io/maze-observatory-demo/)
 
-## Try it
+## Take a tour
 
-Follow the demo link above or open the downloaded HTML file in a browser. All devices, alerts and measurements are fictional. The demo runs locally without a login or a monitoring service.
+- **[Overview](https://morlock52.github.io/maze-observatory-demo/#overview)** has four interactive gauges. Pick Storage on the model to compare three volumes.
+- **[Fix it](https://morlock52.github.io/maze-observatory-demo/#fix-it)** groups three signals into two incidents. Expand an incident for evidence and suggested next steps.
+- **[Network](https://morlock52.github.io/maze-observatory-demo/#network)** compares five network histories. Select a trace and expand its table to see exact measurements.
+- **[Containers](https://morlock52.github.io/maze-observatory-demo/#containers)** has 17 expandable panels. Filter by expected stops to see two completed jobs.
+- **[Wall](https://morlock52.github.io/maze-observatory-demo/#wall)** offers a presentation view. Press Escape to leave it.
 
-1. Choose **Archive capacity** to see how 68 GiB of free space compares with the 100 GiB reserve.
-2. Choose **Probes passing** to find the failed DNS check. Select **View report** to compare the results.
-3. Expand **View all 24 samples** beneath the CPU chart to see the time and value of each reading.
+| Section | Pages |
+| --- | --- |
+| Operations | Overview, Fix it, Ops, Everyday, Wall |
+| Security | Defense, Access & Threat Monitoring |
+| Applications | Apps, Marquee, Watch, Live TV, Photos, Books, Games |
+| Workspace | Home, Automation, Productivity, Remote |
+| Infrastructure | Network, Containers, Servers, Storage, Service Reliability & Recovery |
 
-The dashboard supports light and dark themes, keyboard navigation and reduced motion. It remembers your motion and model visibility preferences in the browser.
+Every page has a time chart with a matching table. Select one, three or six hours. Nine monitoring views also have four gauges each. **Pause motion** preserves the readings. The dashboard respects reduced motion and remembers the motion and model visibility preferences in this browser.
 
-## Run from source
+## Run offline
 
-Open `index.html` directly. The fictional data is in `demo.js`. The model and detail dialogs are in `observatory.js`, and `motion.js` controls the animations.
+Download and open `Maze-Observatory.html` or open `index.html` from a local checkout. All service names, events and readings are examples. The demo has no monitoring connections, login or infrastructure controls. Security settings are explanatory and the Control Room links to local reports.
 
-To bundle the page, styles, scripts and artwork into a single file, run this command with Python 3. Choose an output filename that does not already exist.
+To change the sample lab, edit `data.js`. The dashboard uses `demo.js`, `observatory.js` and `motion.js`. Rebuild the standalone file with Python 3 using a new output path.
 
 ```sh
 python3 pack.py ../Maze-Observatory.html

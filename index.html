@@ -8,36 +8,66 @@
 <link rel="stylesheet" href="observatory.css">
 <link rel="stylesheet" href="demo.css">
 </head>
-<body>
+<body id="top">
 <header class="mast"><div>
 <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.2" d="M5 33V6h30v12H23v15h12v-7h-4M15 33V14h-3m11 0v-1"/></svg>
-<strong>MAZE</strong><span>Observatory</span><small>Demo data</small>
-<button id="theme">Light theme</button></div></header>
+<strong>Maze Observatory</strong><small>Demo data</small>
+<a class="status" href="#fix-it">● &nbsp; 2 need attention</a>
+<button data-panel="Search" aria-label="Search pages and services">⌕ <kbd>⌘ K</kbd></button>
+<button data-panel="Pulse">Pulse</button>
+<button id="theme" aria-label="Light theme">☀</button>
+<button data-panel="Control Room" class="primary">Control Room</button>
+</div></header>
+<div class="strip">
+<b>● Pulse</b><a class="bad" href="#fix-it">⚑ 2 issues</a><a href="#service-reliability-%26-recovery">HA · Manual</a>
+<a class="ok" href="#ops">13/13 targets</a><span>Fictional snapshot · 09:30</span>
+</div>
 <main>
+<nav class="mz-page-nav" aria-label="Pages">
+<button id="menu" class="mz-page-menu" aria-expanded="false" aria-controls="directory">All pages (23) ▾</button>
+<div id="quick"></div><div id="directory" hidden></div>
+</nav>
 <section id="mz-hero">
 <div class="intro">
-<div class="mz-eyebrow">Home lab &nbsp; / &nbsp; 01</div>
-<h1 class="mz-title">Overview</h1>
-<p class="mz-verdict">Two systems need a closer look.</p>
-<div class="mz-stats"><div>21 <small>Passing</small></div><div>1 <small>Warning</small></div><div>1 <small>Critical</small></div></div>
-<p class="mz-meta">Select a device or a dial to see the measurements behind it.</p>
+<div class="mz-eyebrow"></div>
+<h1 class="mz-title" tabindex="-1"></h1>
+<p class="mz-verdict"></p>
+<div class="mz-stats"></div>
+<div class="mz-meta">
+<button data-panel="Security posture">Security posture</button>
+<button data-panel="Security settings">Security settings</button>
+<span>13 reporting targets · 0 stale</span>
+<a href="#fix-it">Homepage · 41 ms</a>
 </div>
-<section class="mz-priority"><h2>Check first</h2>
-<button data-open="3"><small>Critical</small><strong>Archive capacity</strong><span>32 GiB below reserve</span></button>
-<button data-open="1"><small>Warning</small><strong>Network probe</strong><span>One DNS resolver timed out</span></button>
+</div>
+<section class="mz-priority"></section>
+<div class="mz-page-bars">
+<button data-panel="Reading guide">How to read this page</button>
+<button data-scroll="history" id="trendLink"></button>
+<button data-panel="Service groups" id="breakdown"></button>
+</div>
 </section>
-<div class="mz-page-bars"><span>Illustrative equipment · Local sample data</span></div>
+<section id="mz-instruments">
+<header><h2></h2><span>Pulse · 09:30</span><button id="gauges" aria-expanded="true">Hide gauges</button></header>
+<div class="mi-body"></div>
 </section>
-<section id="mz-instruments" data-page="overview"><header><h2>Lab at a glance</h2><span>Sample at 09:30</span></header><div class="mi-body"></div></section>
-<section class="history">
-<header><h2>Studio · CPU usage</h2><span>Last six hours · 15-minute averages</span></header>
+<div id="feature"></div>
+<section id="history" class="history" tabindex="-1">
+<header><h2></h2><div class="ranges"><button data-range="6" aria-pressed="true">6 h</button><button data-range="3" aria-pressed="false">3 h</button><button data-range="1" aria-pressed="false">1 h</button></div></header>
 <div class="mf-visual"></div>
-<details><summary>View all 24 samples</summary>
-<table><thead><tr><th scope="col">Time</th><th scope="col">CPU used</th></tr></thead><tbody></tbody></table>
+<div class="axis"></div>
+<details><summary></summary>
+<table><thead><tr><th scope="col">Time</th><th scope="col"></th></tr></thead><tbody></tbody></table>
 </details>
 </section>
-<section id="records" hidden><header><h2></h2><button>Back to overview ↑</button></header><div></div></section>
+<div id="services"></div>
+<footer>Maze Observatory · Fictional data only <a href="#top" id="back">Back to top ↑</a></footer>
 </main>
+<dialog id="panel" class="obs-modal" aria-labelledby="panelTitle">
+<header><small class="obs-kicker">Maze · Demo</small><button class="obs-close" aria-label="Close panel">×</button></header>
+<h2 id="panelTitle"></h2><div id="content"></div>
+</dialog>
+<script src="data.js"></script>
 <script src="motion.js"></script>
 <script src="observatory.js"></script>
 <script src="demo.js"></script>
