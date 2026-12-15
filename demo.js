@@ -39,7 +39,7 @@ $('#theme').onclick=()=>{
 const meters=Array.from({length:4},()=>{
   const item=document.createElement('button');
   item.className='mi-dial';
-  item.innerHTML='<div class="mi-meter"><svg aria-hidden="true" viewBox="0 0 120 112"><path stroke-width="3" stroke-dasharray="1 4" d="M20 93A54 54 0 1 1 100 93"/><path stroke-width="6" opacity=".16" d="M26 87A46 46 0 1 1 94 87"/><path class="mi-line" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" stroke-width="6" d="M26 87A46 46 0 1 1 94 87"/></svg><b></b></div><strong></strong><span></span>';
+  item.innerHTML='<div class="mi-meter"><svg aria-hidden="true" viewBox="0 0 120 112"><path stroke-width="3" stroke-dasharray="1 4" d="M20 93A54 54 0 1 1 100 93"/><path stroke-width="6" opacity=".16" d="M26 87A46 46 0 1 1 94 87"/><path class="mi-line" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" stroke-width="6" d="M26 87A46 46 0 1 1 94 87"/><circle class="dial-dot" r="4.2"/></svg><b></b></div><strong></strong><span></span>';
   $('.mi-body').append(item);
   return item;
 });
@@ -57,7 +57,12 @@ function renderGauges(){
     const share=parseFloat(n)/(Number(total)||max);
     const button=meters[i];
     button.dataset.tone=tone;
-    button.querySelector('.mi-line').style.strokeDashoffset=100-share*100;
+    const arc=button.querySelector('.mi-line');
+    arc.style.strokeDashoffset=100-share*100;
+    const tip=arc.getPointAtLength(arc.getTotalLength()*share);
+    const dot=button.querySelector('.dial-dot');
+    dot.setAttribute('cx',tip.x);
+    dot.setAttribute('cy',tip.y);
     button.querySelector('b').textContent=value;
     button.querySelector('strong').textContent=name;
     button.querySelector('span').textContent=note;
@@ -83,11 +88,11 @@ function renderChart(hours){
     const h=n/max*100;
     return '<rect x="'+(barWidth*i+1)+'" y="'+(100-h)+'" width="'+(barWidth-3)+'" height="'+h+'" rx="2"><title>'+stamp(i+start)+' · '+format(n)+'</title></rect>';
   });
-  $('.mf-visual').innerHTML='<svg role="img" aria-label="'+title+' · peak '+format(peak)+' · latest '+format(all.at(-1))+'" viewBox="0 0 480 100" preserveAspectRatio="none">'+bars.join('')+'</svg>';
-  $('.axis').innerHTML='<span>'+stamp(start)+'</span><b>Peak '+format(peak)+'</b><span>09:30 · '+format(all.at(-1))+'</span>';
+  $('#history .mf-visual').innerHTML='<svg role="img" aria-label="'+title+' · peak '+format(peak)+' · latest '+format(all.at(-1))+'" viewBox="0 0 480 100" preserveAspectRatio="none">'+bars.join('')+'</svg>';
+  $('#history .axis').innerHTML='<span>'+stamp(start)+'</span><b>Peak '+format(peak)+'</b><span>09:30 · '+format(all.at(-1))+'</span>';
   $('#history summary').textContent='View all '+samples.length+' samples · 15 min intervals';
   $('#history th:last-child').textContent=title+' ('+unit+')';
-  $('#history tbody').innerHTML=samples.map((n,i)=>'<tr><td>'+stamp(i+start)+'</td><td>'+format(n)+'</td></tr>').join('');
+  playback($('#history'),title,samples,max,format);
 }
 function setHeader(){
   const {group,name}=pages.find(p=>p.id===page);
@@ -155,6 +160,7 @@ function renderFeature(){
     '<details id="issue-'+i+'"><summary><span class="'+t+'">'+label[t]+'</span> · '+name+' · '+v+'</summary><p>'+d+'</p>'+list(i?[probes[1]]:[volumes[0],forecast[0]])+link(target)+'</details>').join('')+'</section>';
   if(page==='wall')view='<section><header><h2>Wall display</h2><button id="present">Enter presentation</button></header><div class="wall">'+summary.map(([n,v,d,t='ok'])=>'<div class="obs-row"><strong>'+n+'</strong><b class="'+t+'">'+v+'</b><span>'+d+'</span></div>').join('')+'</div></section>';
   $('#feature').innerHTML=view;
+  if(page==='network')renderTrace(2);
   if($('#present'))$('#present').onclick=()=>{
     const full=document.body.classList.toggle('presenting');
     $('#present').textContent=full?'Exit presentation':'Enter presentation';
@@ -236,7 +242,7 @@ document.addEventListener('click',event=>{
   if(d.panel)openPanel(d.panel);
   if(d.feed!=null){
     document.querySelectorAll('[data-feed]').forEach(b=>b.setAttribute('aria-pressed',b===el));
-    $('#signal').innerHTML=trace(+d.feed);
+    renderTrace(+d.feed);
   }
   if(d.range)renderChart(+d.range);
   if(d.scroll){panel.close();scrollToPart(d.scroll);}
@@ -255,20 +261,21 @@ document.addEventListener('click',event=>{
 window.addEventListener('hashchange',render);
 render();
 
-function trace(i){
+function renderTrace(i){
   const [name,unit,points]=feeds[i],peak=Math.max(...points);
   const path=points.map((n,j)=>(j?'L':'M')+(20*j)+' '+(97-92*n/peak)).join(' ');
   const latest=points.at(-1)+' '+unit;
-  return '<svg class="mz-viz-plot" aria-label="'+name+' · latest '+latest+'" role="img" viewBox="0 0 460 100" preserveAspectRatio="none">'+
-    '<path fill="currentColor" opacity=".1" d="'+path+' V100 H0 Z"/><path fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke" d="'+path+'"/></svg>'+
+  $('#signal').innerHTML='<div class="mf-visual"><svg class="mz-viz-plot" aria-label="'+name+' · latest '+latest+'" role="img" viewBox="0 0 460 100" preserveAspectRatio="none">'+
+    '<path fill="currentColor" opacity=".1" d="'+path+' V100 H0 Z"/><path fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke" d="'+path+'"/></svg></div>'+
     '<div class="axis"><span>03:45</span><b>Peak '+peak+' '+unit+'</b><span>09:30 · '+latest+'</span></div>'+
     '<details><summary>Inspect '+name+' readings</summary><table><thead><tr><th>Time</th><th>'+name+'</th></tr></thead><tbody>'+
-    points.map((v,j)=>'<tr><td>'+stamp(j)+'</td><td>'+v+' '+unit+'</td></tr>').join('')+'</tbody></table></details>';
+    '</tbody></table></details>';
+  playback($('#signal'),name,points,peak,v=>v+' '+unit,true);
 }
 function networkHistory(){
   return '<section class="history"><header><h2>Network history</h2><span>6 hours · 15 min intervals</span></header><div class="filters">'+
     feeds.map(([name],i)=>'<button data-feed="'+i+'" aria-pressed="'+(i===2)+'">'+name+'</button>').join('')+
-    '</div><div id="signal">'+trace(2)+'</div></section>';
+    '</div><div id="signal"></div></section>';
 }
 function symbol(id){
   const shapes={
@@ -288,4 +295,51 @@ function symbol(id){
   };
   const alias={[access]:'defense',marquee:'watch','live-tv':'watch',automation:'network'};
   return '<svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(shapes[alias[id]||id]||shapes.ops)+'"/></svg>';
+}
+
+// Replay existing readings without changing their times, values or alert state.
+function playback(section,title,values,max,format,line=false){
+  const visual=section.querySelector('.mf-visual'), body=section.querySelector('tbody');
+  const size=values.length, start=24-size;
+  const bars=visual.querySelectorAll('rect');
+  body.innerHTML=values.map((n,i)=>'<tr><td>'+stamp(start+i)+'</td><td>'+
+    '<span class="sample-bar" aria-hidden="true">'+rail(n/max*100)+'</span>'+format(n)+'</td></tr>').join('');
+  const player=document.createElement('div');
+  player.className='playback';
+  player.innerHTML='<span class="cursor" aria-hidden="true"></span>'+
+    '<input type="range" min="0" max="'+(size-1)+'" step="1" aria-label="'+title+' sample">'+
+    '<span class="sample-label"></span><strong></strong><button type="button">Hold</button>';
+  const thumb=player.querySelector('input'), button=player.querySelector('button');
+  const cursor=player.querySelector('.cursor'), value=player.querySelector('strong');
+  let selected=size-1,held=false;
+  function select(index){
+    body.rows[selected].classList.remove('selected');
+    bars[selected]?.classList.remove('selected');
+    selected=index;
+    body.rows[index].classList.add('selected');
+    bars[index]?.classList.add('selected');
+    const x=line?index/(size-1):(index+.5)/size;
+    const y=line?97-92*values[index]/max:100-100*values[index]/max;
+    cursor.style.left=x*100+'%';
+    cursor.style.setProperty('--y',y+'%');
+    thumb.value=index;
+    value.textContent=stamp(start+index)+' · '+format(values[index]);
+    thumb.setAttribute('aria-valuetext',value.textContent);
+  }
+  function hold(on){
+    held=on;
+    player.classList.toggle('held',held);
+    button.textContent=held?'Resume':'Hold';
+  }
+  button.onclick=()=>hold(!held);
+  thumb.oninput=()=>{hold(true);select(+thumb.value);};
+  thumb.onpointerdown=()=>hold(true);
+  thumb.onfocus=()=>hold(true);
+  body.onclick=e=>{
+    const row=e.target.closest('tr');
+    if(row){hold(true);select(row.sectionRowIndex);}
+  };
+  player.advance=()=>{if(!held)select((selected+1)%size);};
+  select(selected);
+  visual.append(player);
 }

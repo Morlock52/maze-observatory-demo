@@ -13,18 +13,20 @@ function installLabMotion(nav) {
     running.add(animation);
     animation.onfinish=animation.oncancel=()=>running.delete(animation);
   }
-  const rows='tbody > tr,[role="row"],.obs-row,.mi-grid > div,.mf-tiles > div,.mz-fix-row,.mz-ops-heat-row,.mz-control-row,.mz-now-row,.at-inventory-row,.mz-sec-row,.mo-proof-rows > div,.mz-grant-list > div,.mh-report > div';
-  const columns='.mf-visual > svg,.mz-rel-bars,.mz-priority-trend,.mz-control-trend,.mz-inv-bars,.mz-sec-bars,.mz-page-hours,.mz-viz-strip,.mf-dots';
+  const rows='.tiles > .tile,.mz-priority button,.mz-stat,tbody > tr,[role="row"],.obs-row,.mi-grid > div,.mf-tiles > div,.mz-fix-row,.mz-ops-heat-row,.mz-control-row,.mz-now-row,.at-inventory-row,.mz-sec-row,.mo-proof-rows > div,.mz-grant-list > div,.mh-report > div';
+  const columns='.mf-visual > svg:not(.mz-viz-plot),.mz-rel-bars,.mz-priority-trend,.mz-control-trend,.mz-inv-bars,.mz-sec-bars,.mz-page-hours,.mz-viz-strip,.mf-dots';
   const horizontal='meter,progress,.mf-track i,.mz-ms-row i,.mz-why-bar i,.mz-viz-rail i,.mz-sec-track i,.mz-page-track i,.mz-page-rail';
   const traces='.service-block iframe[src^="/"],.mz-viz-plot,.mz-why-spark,.sp-row svg,.mh-track,.mz-fleet-history';
   const gauges='.mi-dial,.obs-ring,.mz-viz-ring,.mz-why-ring,.mz-rel-ring,.mz-sec-dial,.mz-gauge,[data-mz-trend],[data-mzp-meter]';
   const pulse='.list > .row,.brow,.trow,.meter i,.pool i,svg.spark';
   const embedded='tbody > tr,.bar > span,#score-row .score';
-  const targets=[rows,columns,horizontal,traces,gauges,'.obs-stage'].join(',');
+  const targets=[rows,columns,horizontal,traces,gauges,'.obs-stage','.playback'].join(',');
   function dial(node) {
     const arc=node.querySelector('.mi-line'),tip=node.querySelector('.mi-tip');
     if(node.dataset.tone==='off'||!node.classList.contains('obs-visible'))return;
     if(arc)play(arc,[{strokeDashoffset:100},{}],850);
+    const dot=node.querySelector('.dial-dot');
+    if(dot)play(dot,[{opacity:0},{opacity:1}],160,760);
     if(tip)play(tip,[{transform:'rotate(0deg)'},{}],850);
   }
   function enter(node,i) {
@@ -55,20 +57,43 @@ function installLabMotion(nav) {
       play(node,[{opacity:.6,translate:'0 5px'},{opacity:1,translate:'0 0'}],360,Math.min(i,10)*26);
     }
   }
+  // Only charts in the viewport advance. Replaced ranges and tabs drop out immediately.
+  const playing=new Set();
+  let timer;
+  function track(node,on){
+    if(on)playing.add(node);
+    else playing.delete(node);
+    if(playing.size&&!timer)timer=setInterval(()=>{
+      if(document.querySelector('dialog[open]'))return;
+      for(const chart of playing)chart.advance();
+    },1400);
+    if(!playing.size&&timer){clearInterval(timer);timer=null;}
+  }
   const visible=new IntersectionObserver(entries=>{
     let row=0;
     for(const {target,isIntersecting} of entries){
       if(!target.isConnected||paused||reduce.matches||document.hidden)continue;
-      if(target.matches('.obs-stage,.mi-dial'))target.classList.toggle('obs-visible',isIntersecting);
+      if(target.matches('.playback')){track(target,isIntersecting);continue;}
+      if(target.matches('.obs-stage,.mi-dial,.mf-track i'))target.classList.toggle('obs-visible',isIntersecting);
       if(!isIntersecting)continue;
       enter(target,row);
+      if(target.matches('.mf-visual > svg')){
+        const cursor=target.parentNode.querySelector('.cursor');
+        if(cursor)play(cursor,[{opacity:0},{opacity:1}],140,730);
+      }
       if(target.matches(rows+',.row,.brow,.trow'))row++;
     }
   });
   function watch(tree,add) {
     if(add && tree.id==='mzx-layer-host')observe(tree.shadowRoot);
     const selector=tree.ownerDocument!==document ? embedded : tree.getRootNode() instanceof ShadowRoot ? pulse : targets;
-    const visit=node=>add ? visible.observe(node) : visible.unobserve(node);
+    const visit=node=>{
+      if(add)visible.observe(node);
+      else {
+        visible.unobserve(node);
+        if(playing.has(node))track(node,false);
+      }
+    };
     if(tree.nodeType===1 && (!add||tree.matches(selector)))visit(tree);
     if(tree.firstElementChild)tree.querySelectorAll(add?selector:targets+','+pulse+','+embedded).forEach(visit);
   }
@@ -121,6 +146,7 @@ function installLabMotion(nav) {
     control.textContent=reduce.matches?'Motion reduced':paused?'Play motion':'Pause motion';
     control.title=reduce.matches?'Reduced motion is enabled on this device':'Charts, tables, gauges and lab lights';
     visible.disconnect();changes.disconnect();
+    for(const chart of playing)track(chart,false);
     for(const animation of running)animation.cancel();
     running.clear();
     document.querySelectorAll(feed).forEach(syncFeed);

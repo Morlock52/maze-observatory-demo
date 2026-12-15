@@ -159,3 +159,49 @@ main>footer{padding:18px 0}
 #feature .filters{margin-top:14px}
 #signal table,#signal summary{color:var(--mz-text)}
 @media(max-width:380px){.mz-stat{font-size:.76rem;gap:4px;padding:6px}.mz-page-nav .obs-motion{font-size:.8rem}}
+
+/* Chart cursor and table use the same sample, including when motion is paused. */
+.mf-visual{position:relative;padding-top:1rem;--plot-height:112px}
+.mf-visual svg{margin:0;height:var(--plot-height)}
+.playback{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;padding:.75rem 0 .35rem;color:var(--mz-text)}
+.playback strong{font:650 .91rem var(--mz-mono)}
+.playback button{margin-left:auto;min-width:6rem;font-size:.83rem}
+.sample-label{color:var(--mz-cyan);font:700 .73rem var(--mz-mono);text-transform:uppercase;letter-spacing:.07em}
+.sample-label:before{content:'▶ Replay'}
+.held .sample-label:before,[data-obs-still] .sample-label:before{content:'Sample'}
+[data-obs-still] .playback button{display:none}
+.playback input,.cursor{position:absolute;top:1rem;height:var(--plot-height);margin:0}
+.playback input{left:0;width:100%;opacity:0;cursor:ew-resize;padding:0;border:0}
+.mf-visual:has(input:focus-visible) svg{outline:2px solid var(--mz-cyan);outline-offset:4px}
+.cursor{width:2px;translate:-50% 0;background:color-mix(in srgb,var(--mz-amber) 70%,transparent);pointer-events:none}
+.cursor:before{content:'';position:absolute;left:50%;top:var(--y);translate:-50% -50%;width:10px;height:10px;border-radius:50%;background:var(--mz-amber);box-shadow:0 0 0 2px var(--mz-panel-solid),0 0 12px var(--mz-amber)}
+.history rect.selected{fill:var(--mz-amber)}
+.history tbody tr{cursor:pointer}
+.history tbody tr.selected{background:color-mix(in srgb,var(--mz-amber) 11%,transparent);box-shadow:inset 3px 0 var(--mz-amber);color:var(--mz-amber)}
+.history tbody tr:hover{background:var(--wash)}
+.history td:last-child{position:relative;min-width:12rem}
+.sample-bar{position:absolute;top:50%;left:8px;right:clamp(9rem,22%,13rem);translate:0 -50%}
+.sample-bar .mf-track{height:5px;background:color-mix(in srgb,var(--mz-muted) 16%,transparent)}
+.selected .sample-bar i{background:var(--mz-amber)}
+.dial-dot{fill:var(--mz-panel-solid);stroke-width:2.5;transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-obs-still],[data-obs-idle]) .mi-dial.obs-visible .dial-dot{
+    animation:sample-beacon 3.5s ease-out infinite .8s;filter:drop-shadow(0 0 3px var(--t))
+  }
+  html:not([data-obs-still],[data-obs-idle]) .mf-track i.obs-visible{
+    background-size:210% 100%;animation:flow 4.8s ease-in-out infinite;
+    background-image:linear-gradient(110deg,var(--mz-cyan),var(--mz-lime) 40%,var(--mz-text) 50%,var(--mz-lime) 60%,var(--mz-cyan))
+  }
+  html:not([data-obs-still],[data-obs-idle]) .sample-bar .mf-track i.obs-visible{animation:none;background-image:none;background-color:var(--mz-cyan)}
+  html:not([data-obs-still],[data-obs-idle]) .selected .sample-bar .mf-track i.obs-visible{background-color:var(--mz-amber)}
+  html:not([data-obs-still],[data-obs-idle]) .history tbody tr{transition:background-color .3s,color .3s}
+  html:not([data-obs-still],[data-obs-idle]) .history rect{transition:fill .35s}
+  html:not([data-obs-still],[data-obs-idle]) .cursor:before{animation:sample-beacon 1.4s ease-out infinite}
+}
+@keyframes sample-beacon{0%,55%,100%{scale:1}20%{scale:1.36}}
+@keyframes flow{0%,25%{background-position:100% 0}85%,100%{background-position:0 0}}
+@media(max-width:480px){
+  .playback{gap:.45rem}.playback button{min-width:4.2rem;padding:5px 8px}
+  .playback strong{font-size:.79rem}.sample-label{font-size:.68rem}
+  .history td:last-child{min-width:0}.sample-bar{left:0;right:8.4rem}
+}

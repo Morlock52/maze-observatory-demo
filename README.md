@@ -22,7 +22,13 @@ An interactive home lab dashboard with an original Blender miniature, animated c
 | Workspace | Home, Automation, Productivity, Remote |
 | Infrastructure | Network, Containers, Servers, Storage, Service Reliability & Recovery |
 
-Every page has a time chart with a matching table. Select one, three or six hours. Nine monitoring views also have four gauges each. **Pause motion** preserves the readings. The dashboard respects reduced motion and remembers the motion and model visibility preferences in this browser.
+## Explore the animated readings
+
+Every page has a time chart with a matching table. Select one, three or six hours. The gold marker steps through the fictional samples and highlights the matching row. Choose **Hold** to keep a reading in view. Drag across the chart, use the arrow keys on the chart slider or select a table row to inspect another time. **Resume** restarts that chart.
+
+Network has separate controls for the six-hour trace and the incoming traffic chart. Replay stops when a chart scrolls out of view or a dialog opens. It never changes the underlying readings or incident counts.
+
+Nine monitoring views also have four gauges each. **Pause motion** preserves the readings. The dashboard respects reduced motion and remembers the motion and model visibility preferences in this browser.
 
 ## Run offline
 
