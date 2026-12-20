@@ -7,7 +7,7 @@ root = Path(__file__).resolve().parent
 page = (root / 'index.html').read_text()
 for script in ('data.js', 'motion.js'):
     page = page.replace(f'<script src="{script}"></script>', '<script>' + (root / script).read_text() + '</script>')
-for name in ('observatory', 'demo'):
+for name in ('observatory', 'nas', 'demo'):
     css = (root / (name + '.css')).read_text()
     js = (root / (name + '.js')).read_text()
     page = page.replace(f'<link rel="stylesheet" href="{name}.css">', f'<style>{css}</style>')

@@ -7,6 +7,7 @@
 <title>Observatory · Maze</title>
 <link rel="stylesheet" href="observatory.css">
 <link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="nas.css">
 </head>
 <body id="top">
 <header class="mast"><div>
@@ -47,6 +48,7 @@
 <button data-panel="Service groups" id="breakdown"></button>
 </div>
 </section>
+<section id="nas-view" aria-label="NAS storage" hidden></section>
 <section id="mz-instruments">
 <header><h2></h2><span>Pulse · 09:30</span><button id="gauges" aria-expanded="true">Hide gauges</button></header>
 <div class="mi-body"></div>
@@ -70,6 +72,7 @@
 <script src="data.js"></script>
 <script src="motion.js"></script>
 <script src="observatory.js"></script>
+<script src="nas.js"></script>
 <script src="demo.js"></script>
 </body>
 </html>

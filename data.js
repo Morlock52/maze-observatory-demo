@@ -23,6 +23,14 @@ const probes=[
   ['Local ping','8/8','Slowest response 6 ms'],
   ['Internet ping','4/4','Slowest response 56 ms']
 ];
+const nasDevices=[
+  {name:'Archive',total:2000,free:68,reserve:100,api:{ok:true,ms:42},smb:{ok:true,ms:8},tls:62,
+   report:{volume:'Volume 1 needs attention · 4 of 4 SMART checks normal',tone:'warn',note:'Below reserve. Review Archive capacity in Fix it.'},
+   hardware:{raid:'Normal',drives:'4 normal · 39 °C peak',system:'Normal'},trend:{rate:2,days:34}},
+  {name:'Vault',total:2000,free:960,reserve:200,api:{ok:true,ms:31},smb:{ok:true,ms:6},tls:76,
+   report:{volume:'Volume 1 normal · 6 of 6 SMART checks normal',tone:'ok',note:'Keep at least 200 GiB free for scheduled imports.'},
+   hardware:{raid:'Normal',drives:'6 normal · 36 °C peak',system:'Normal'},trend:{rate:4,days:240}}
+];
 const volumes=[
   ['Archive','96.6%','68 of 2,000 GiB free · 100 GiB reserve','bad'],
   ['Studio','64%','180 of 500 GiB free · 64 GiB reserve'],

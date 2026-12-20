@@ -136,6 +136,7 @@ function render(){
   activeIssues=issues.filter(issue=>['overview','wall','fix-it',issue[4]].includes(page));
   filter='all';
   setHeader();
+  renderNas($('#nas-view'),nasDevices,'Fictional snapshot · 09:30',page);
   renderGauges();
   renderFeature();
   $('#history details').open=false;

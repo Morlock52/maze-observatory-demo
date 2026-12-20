@@ -9,6 +9,7 @@ An interactive home lab dashboard with an original Blender miniature, animated c
 ## Take a tour
 
 - **[Overview](https://morlock52.github.io/maze-observatory-demo/#overview)** has four interactive gauges. Pick Storage on the model to compare three volumes.
+- **[Storage](https://morlock52.github.io/maze-observatory-demo/#storage)** compares Archive and Vault side by side. A low reserve can coexist with normal drives and RAID. Studio is a separate host disk.
 - **[Fix it](https://morlock52.github.io/maze-observatory-demo/#fix-it)** groups three signals into two incidents. Expand an incident for evidence and suggested next steps.
 - **[Network](https://morlock52.github.io/maze-observatory-demo/#network)** compares five network histories. Select a trace and expand its table to see exact measurements.
 - **[Containers](https://morlock52.github.io/maze-observatory-demo/#containers)** has 17 expandable panels. Filter by expected stops to see two completed jobs.
