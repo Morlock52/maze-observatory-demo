@@ -26,10 +26,14 @@ const probes=[
 const nasDevices=[
   {name:'Archive',total:2000,free:68,reserve:100,api:{ok:true,ms:42},smb:{ok:true,ms:8},tls:62,
    report:{volume:'Volume 1 needs attention · 4 of 4 SMART checks normal',tone:'warn',note:'Below reserve. Review Archive capacity in Fix it.'},
-   hardware:{raid:'Normal',drives:'4 normal · 39 °C peak',system:'Normal'},trend:{rate:2,days:34}},
+   hardware:{up:1,temperature:43,systemStatus:1,systemFanStatus:1,powerStatus:1,
+     arrays:{'Pool 1':{raidStatus:1},'Volume 1':{raidStatus:1}},
+     drives:Object.fromEntries([36,39,38,37].map((diskTemperature,i)=>['Drive '+(i+1),{diskStatus:1,diskHealthStatus:1,diskTemperature}]))},trend:{rate:2,days:34}},
   {name:'Vault',total:2000,free:960,reserve:200,api:{ok:true,ms:31},smb:{ok:true,ms:6},tls:76,
    report:{volume:'Volume 1 normal · 6 of 6 SMART checks normal',tone:'ok',note:'Keep at least 200 GiB free for scheduled imports.'},
-   hardware:{raid:'Normal',drives:'6 normal · 36 °C peak',system:'Normal'},trend:{rate:4,days:240}}
+   hardware:{up:1,temperature:40,systemStatus:1,systemFanStatus:1,powerStatus:1,
+     arrays:{'Pool 1':{raidStatus:1},'Volume 1':{raidStatus:1}},
+     drives:Object.fromEntries([33,34,36,34,35,33].map((diskTemperature,i)=>['Drive '+(i+1),{diskStatus:1,diskHealthStatus:1,diskTemperature}]))},trend:{rate:4,days:240}}
 ];
 const volumes=[
   ['Archive','96.6%','68 of 2,000 GiB free · 100 GiB reserve','bad'],

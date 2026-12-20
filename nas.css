@@ -35,3 +35,10 @@
   html:not([data-obs-still]) #nas-view .nas-track i{animation:nas-fill .72s cubic-bezier(.2,.75,.3,1)}
 }
 @keyframes nas-fill{from{transform:scaleX(0)}}
+#nas-view .nas-disks summary{display:list-item;cursor:pointer;font:650 .9rem/1.45 var(--mz-font);color:var(--mz-cyan);padding:.7rem 0;min-height:44px}
+#nas-view .nas-disk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;align-items:baseline;gap:.2rem .75rem;padding:.6rem 0;border-top:1px solid var(--mz-line2);font-size:.88rem}
+#nas-view .nas-disk strong{font-family:var(--mz-mono)}
+@container (max-width:58rem){
+  #nas-view .nas-disk{grid-template-columns:1fr auto}
+  #nas-view .nas-disk span{grid-row:2;grid-column:1/-1}
+}
