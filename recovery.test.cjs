@@ -1,0 +1,13 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const math=vm.runInNewContext(fs.readFileSync(__dirname+'/recovery.js','utf8')+';recoveryMath');
+const pool={total:2000,free:68,reserve:100};
+assert.equal(math(pool,32,100,0).forecast,0);
+assert.equal(math(pool,32,0,0).forecast,-32);
+assert.equal(math(pool,32,50,5).forecast,-21);
+assert.equal(math(pool,44,100,1).short,true);
+assert.equal(math({...pool,free:110},0,100,11).short,true);
+assert.equal(math({...pool,free:110},0,100,10).short,false);
+assert.equal(math(pool,2000,100,1).forecast,null);
+for(const invalid of [null,{}, {...pool,free:null},{...pool,reserve:0}])assert.equal(math(invalid,10,100,0),null);
+for(const n of [NaN,-1,Infinity])assert.equal(math(pool,10,100,n),null);
+console.log('PASS simulation, retained blocks, transfer warnings, invalid and missing readings');

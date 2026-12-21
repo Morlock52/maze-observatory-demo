@@ -125,6 +125,15 @@ function setHeader(){
   $('#breakdown').textContent='Service group breakdown ('+keys.length+')';
   $('#trendLink').textContent=trends[page][0]+' · history';
 }
+const planner=$('#rc-center');
+const updatePlanner=storageRecovery(planner,[
+  {key:'archive',name:'Archive',goal:150,items:[
+    ['Blue Harbor',18,'Review · Restore checked'],['Paper Skies',14,'Review · Restore checked'],
+    ['Studio preview',12,'Higher risk · Check library use'],['Wild Meadow',7,'Higher risk · Restore pending']
+  ],note:'Fictional inventory. Two restored copies passed the sample audit. Verify active library paths and retention before any change.'},
+  {key:'studio',name:'Studio',items:[['Package downloads',8,'Lower risk · Verify source'],['Test renders',15,'Review · Check active jobs']],note:'Keep project originals and confirm replacements are available.'},
+  {key:'vault',name:'Vault',items:[],note:'This reserve protects the backup destination.'}
+]);
 function render(){
   let hash;
   try {hash=decodeURIComponent(location.hash.slice(1));}catch{}
@@ -136,6 +145,10 @@ function render(){
   activeIssues=issues.filter(issue=>['overview','wall','fix-it',issue[4]].includes(page));
   filter='all';
   setHeader();
+  planner.hidden=page!=='storage';
+  if(!planner.hidden)updatePlanner({version:'demo',label:'Fictional data · 09:30',storage:{
+    archive:nasDevices[0],vault:nasDevices[1],studio:{total:500,free:180,reserve:64}
+  },series:sampleHistory().series});
   renderNas($('#nas-view'),nasDevices,'Fictional snapshot · 09:30',page);
   renderGauges();
   const outlook=$('.rp-outlook');

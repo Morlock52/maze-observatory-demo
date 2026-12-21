@@ -58,3 +58,9 @@ In [Fix it](https://morlock52.github.io/maze-observatory-demo/#fix-it), select A
 On **Overview**, choose an early warning for a 24-hour trace and an explanation. A storage forecast uses the median of daily free-space changes and shows time to the current reserve. It requires at least four daily pairs and consistent positive consumption. A CPU or RAM projection appears only for a sustained rise toward 85% within 30 minutes. Probe warnings require comparable sample counts. These indicators are advisory and never trigger repairs.
 
 In **Fix it**, choose a window from 15 minutes to seven days, press **Play**, drag the slider or jump to a recorded event. **Latest** returns to the newest five-minute sample. The alert heading and app list stay current while the historical charts, cursor and model change together. Missing readings appear as gaps. A moving light marks the selected dependency, not measured traffic. With motion paused or reduced, **Step** advances by five minutes. All demo readings, paths and events are fictional.
+
+## Storage Recovery Center
+
+On **Storage**, choose a device to see its current free space and seven-day change. The thin marker on the two bars is the protected reserve. Select review candidates and vary **Space returned** to model retention. **Incoming transfer** tests a proposed write against the measured balance. The warning ignores hypothetical savings until new readings show actual space returned. Selections are independent per device and last for the page session. Reset clears the selected device. No action changes files, settings or jobs.
+
+The demo uses fictional devices, titles, estimates and verification results. Run `node recovery.test.cjs` for the model checks.
