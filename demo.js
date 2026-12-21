@@ -150,6 +150,35 @@ function comparison(title,items){
   return '<section><header><h2>'+title+'</h2></header><div class="compare">'+items.map(([name,v,n])=>
     '<div><strong>'+name+'</strong><b>'+v+'</b>'+rail(n)+'</div>').join('')+'</div></section>';
 }
+const impactSelection={};
+function showImpact(i){
+  const archive=nasDevices[0];
+  const model=i===0?{
+    id:'archive',source:archive.name,kind:2,critical:true,confidence:'Root cause · Confirmed',
+    cause:archive.name+' has '+archive.free+' GiB free, '+(archive.reserve-archive.free)+' GiB below its reserve.',
+    next:'Check the import queue before starting another transfer. No application outage is confirmed.',
+    group:'Applications using Archive',target:'storage',label:'Storage',
+    apps:[
+      {name:'Marquee',role:'Writes at risk',tone:'warn',why:'New media imports write to Archive. Check queued requests and available space.'},
+      {name:'Airwave',role:'Writes at risk',tone:'warn',why:'Scheduled recordings need space on Archive. Compare the next recording with available space.'},
+      {name:'Cinema',role:'Read only',tone:'off',why:'Cinema streams existing files. A low reserve alone does not establish a playback issue.'}
+    ]
+  }:{
+    id:'dns',source:'Secondary DNS',kind:0,confidence:'Root cause · Unconfirmed',
+    cause:'The secondary DNS resolver timed out on one of four checks.',
+    next:'Compare both resolvers. A timeout alone cannot distinguish a resolver fault from a network problem.',
+    group:'Applications using DNS',target:'network',label:'Network',
+    apps:[
+      {name:'Reader',role:'Fallback available',tone:'off',why:'Reader can still resolve book metadata through the primary resolver.'},
+      {name:'Planner',role:'Lookups at risk',tone:'warn',why:'Planner uses the secondary resolver for calendar sync. Check the last sync before reporting an outage.'}
+    ]
+  };
+  const map=incidentMap({...model,stamp:'Fictional snapshot · 09:30'},impactSelection);
+  map.id='incident-impact';map.tabIndex=-1;
+  const old=$('#incident-impact');
+  if(old)old.replaceWith(map);else $('#feature').prepend(map);
+  document.querySelectorAll('.mz-priority [data-issue]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.issue===i)));
+}
 function renderFeature(){
   let view='';
   if(page==='storage')view=comparison('Free space · share of volume',volumes.map(([n,v,note])=>[n,note.split(' · ')[0],100-parseFloat(v)]));
@@ -161,6 +190,13 @@ function renderFeature(){
     '<details id="issue-'+i+'"><summary><span class="'+t+'">'+label[t]+'</span> · '+name+' · '+v+'</summary><p>'+d+'</p>'+list(i?[probes[1]]:[volumes[0],forecast[0]])+link(target)+'</details>').join('')+'</section>';
   if(page==='wall')view='<section><header><h2>Wall display</h2><button id="present">Enter presentation</button></header><div class="wall">'+summary.map(([n,v,d,t='ok'])=>'<div class="obs-row"><strong>'+n+'</strong><b class="'+t+'">'+v+'</b><span>'+d+'</span></div>').join('')+'</div></section>';
   $('#feature').innerHTML=view;
+  if(page==='fix-it'){
+    showImpact(0);
+    issues.forEach((_,i)=>{
+      const row=$('#issue-'+i);
+      row.ontoggle=()=>{if(row.isConnected&&row.open)showImpact(i);};
+    });
+  }
   if(page==='network')renderTrace(2);
   if($('#present'))$('#present').onclick=()=>{
     const full=document.body.classList.toggle('presenting');
@@ -250,12 +286,13 @@ document.addEventListener('click',event=>{
   if(d.filter){filter=d.filter;renderServices();$('[data-filter="'+filter+'"]').focus({preventScroll:true});}
   if(d.issue!=null){
     const [name,v,note,t,target]=issues[d.issue];
-    if(page==='fix-it')scrollToPart('issue-'+d.issue);
+    if(page==='fix-it'){showImpact(+d.issue);scrollToPart('incident-impact');}
     else show(name,'<p>'+note+'</p>'+list(+d.issue?[probes[1]]:[volumes[0],forecast[0]])+link('fix-it')+(page===target?'':link(target)));
   }
   if(d.row!=null){
     const row=rows[d.row];
-    if(row[4])navigate(row[4]);
+    if(page==='fix-it'&&issues.includes(row)){showImpact(issues.indexOf(row));scrollToPart('incident-impact');}
+    else if(row[4])navigate(row[4]);
     else show(row[0],list([row])+'<p>Fictional sample · 09:30 · '+names[page]+'</p><button data-scroll="history">Explore '+trends[page][0]+' →</button>');
   }
 });

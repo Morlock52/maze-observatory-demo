@@ -48,3 +48,7 @@ Select Network, Hosts or either NAS in the 3D view. Drag horizontally or use the
 **Inspect NAS** goes directly to the device card. Hardware coverage counts seven categories with readings across reported components — RAID, drive health, drive temperature, system status, case temperature, cooling fan and power. Coverage measures availability of data. A fault still counts as a reading. DSM and SMB probes are separate from hardware and storage capacity.
 
 Run `node command.test.cjs` to check reserve boundaries, failed probes, missing telemetry and hardware faults.
+
+## Trace an incident
+
+In [Fix it](https://morlock52.github.io/maze-observatory-demo/#fix-it), select Archive capacity or DNS timeout. Rotate the model and select an application to follow its dependency. The path explains which operation is exposed, the available evidence and the next check. A write risk does not mean an outage. The examples are fictional.

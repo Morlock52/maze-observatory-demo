@@ -154,13 +154,19 @@ function createCommandMap(make,button,navigate,open){
     if(!demo&&gauges.some(g=>g.share!=null))latest={state,at:Date.now()};
     paint();
   }
-  // Orthographic projection. Repaint only on input or a new sample.
-  function draw(){
+  function draw(){drawLab(canvas,nodes,selected,angle,hit);}
+  return {root,update,save};
+}
+
+// Project the Overview or a single dependency path with the same camera and materials.
+function drawLab(canvas,nodes,selected,angle,hit){
     if(!nodes.length)return;
     const c=canvas.getContext('2d');
     if(!c)return;
     const scale=2;
-    canvas.width=720*scale;canvas.height=250*scale;c.scale(scale,scale);
+    const pair=nodes.length===2;
+    canvas.width=(pair?440:720)*scale;canvas.height=250*scale;c.scale(scale,scale);
+    if(pair)c.translate(-140,0);
     const colors={ok:'#a7efb3',warn:'#ffc077',bad:'#ff808d',off:'#adbad2'};
     const project=(x,z,y)=>[360+x*Math.cos(angle)-z*Math.sin(angle),165+.43*(x*Math.sin(angle)+z*Math.cos(angle))-y*.9];
     function path(points,fill,stroke,width=1){
@@ -168,21 +174,22 @@ function createCommandMap(make,button,navigate,open){
       if(fill){c.closePath();c.fillStyle=fill;c.fill();}
       if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke();}
     }
-    const pos=[[-255,10],[-85,0],[85,28],[255,-18]];
+    const pos=pair?[[-109,0],[109,0]]:[[-255,10],[-85,0],[85,28],[255,-18]];
     for(let i=-480;i<=480;i+=24){
       path([project(i,-410,0),project(i,410,0)],null,'#547ca62b');
       path([project(-510,i,0),project(510,i,0)],null,'#547ca62b');
     }
-    for(let i=1;i<4;i++){
+    for(let i=1;i<pos.length;i++){
       const [x,z]=pos[i-1],[a,b]=pos[i];
       for(const d of [-6,0,6]){
         const track=[[x,z],[x+66,z],[a-66,b],[a,b]].map(([u,v])=>project(u,v+d,0));
         path(track,null,'#071321',4);path(track,null,d?'#447a9b':'#8eefff',1.7);
       }
     }
-    hit=[];
+    hit.length=0;
     pos.forEach(([x,z],i)=>{
-      const [cx,cy]=project(x,z,0),accent=colors[nodes[i].tone]||'#73e5ff',h=[66,122,75,75][i];
+      const kind=nodes[i].kind??i;
+      const [cx,cy]=project(x,z,0),accent=colors[nodes[i].tone]||'#73e5ff',h=[66,122,75,75,81][kind];
       hit.push([cx,cy,h]);
       const theta=angle+.44, cos=Math.cos(theta),sin=Math.sin(theta);
       const p=(u,v,w)=>[cx+u*cos-v*sin,cy+.43*(u*sin+v*cos)-w*.9];
@@ -199,7 +206,7 @@ function createCommandMap(make,button,navigate,open){
       box(-56,-46,0,112,92,4,i===selected?accent:'#24405b','#1a314a','#152b43');
       const shell=(u,v,y,w,d,t)=>box(u,v,y,w,d,t,'#1e3650','#607e9e','#102139');
       const light=(u,v,y,w,t,col)=>box(u,v,y,w,1,t,col,col,col,null);
-      if(i===0){
+      if(kind===0){
         for(const a of [-44,42]){
           shell(a,-25,10,4,4,71);
           light(a,-23,74,4,4,accent);
@@ -211,7 +218,7 @@ function createCommandMap(make,button,navigate,open){
           light(k,30,13,9,9,'#071728');light(k+2,31,19,5,2,'#99eaff');
         }
         light(36,30,15,8,5,accent);
-      }else if(i===1){
+      }else if(kind===1){
         for(const a of [1,-47]){
           const count=a>0?6:8;
           shell(a,-30,6,44,60,14*count+6);
@@ -221,6 +228,16 @@ function createCommandMap(make,button,navigate,open){
             for(let k=0;k<7;k++)light(a+6+k*3,33,y+3,1.2,5,'#345771');
             light(a+32,33,y+4,5,3,j%3?'#72caff':accent);
           }
+        }
+      }else if(kind===4){
+        shell(-29,-19,5,58,38,5);
+        shell(-7,-7,10,14,14,20);
+        shell(-58,-10,24,116,16,65);
+        light(-54,6,29,108,56,'#071728');
+        light(-47,7,72,94,6,accent);
+        for(let j=0;j<3;j++){
+          light(-46,7,38+j*11,6,5,accent);
+          light(-34,7,38+j*11,48+j*12,5,'#507694');
         }
       }else{
         shell(-44,-33,6,88,66,70);
@@ -236,10 +253,8 @@ function createCommandMap(make,button,navigate,open){
         for(let k=0;k<4;k++)light(34,33,60-k*7,5,3,k? '#6f99c3':accent);
         for(let k=-21;k<22;k+=5)path([p(44,k,19),p(44,k,56)],null,'#375373',1.7);
       }
-      const y=Math.max(18,cy-h*.9-(i===0?47:29));
+      const y=Math.max(18,cy-h*.9-(kind===0?47:29));
       c.fillStyle=accent;c.beginPath();c.arc(cx,y,4,0,Math.PI*2);c.fill();
       c.strokeStyle=accent;c.beginPath();c.arc(cx,y,i===selected?10:7,0,Math.PI*2);c.stroke();
     });
-  }
-  return {root,update,save};
 }
