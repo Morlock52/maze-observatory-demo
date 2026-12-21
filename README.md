@@ -40,3 +40,11 @@ To change the sample lab, edit `data.js`. The dashboard uses `demo.js`, `observa
 ```sh
 python3 pack.py ../Maze-Observatory.html
 ```
+
+## Interactive Overview
+
+Select Network, Hosts or either NAS in the 3D view. Drag horizontally or use the rotation buttons. The home button resets the view. **Blender miniature** brings back the original scene. The links illustrate logical groups, not measured traffic or physical wiring. The change summary in the demo compares two fictional snapshots.
+
+**Inspect NAS** goes directly to the device card. Hardware coverage counts seven categories with readings across reported components — RAID, drive health, drive temperature, system status, case temperature, cooling fan and power. Coverage measures availability of data. A fault still counts as a reading. DSM and SMB probes are separate from hardware and storage capacity.
+
+Run `node command.test.cjs` to check reserve boundaries, failed probes, missing telemetry and hardware faults.

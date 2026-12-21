@@ -69,7 +69,7 @@ function renderGauges(){
     return {name,value,note,tone,share};
   });
   const sections=data.map(([,rows,target])=>({rows,target,label:title,link:'Open '+names[target],hint:'Results from the latest test restore for each backup set.'}));
-  lab.update({gauges,sections,stamp:'Demo · 09:30'});
+  lab.update({gauges,sections,devices:nasDevices,demo:true,stamp:'Demo · 09:30'});
   document.documentElement.dataset.mzTab=page;
 }
 $('#gauges').onclick=()=>{

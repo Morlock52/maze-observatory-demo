@@ -58,13 +58,19 @@ function createObservatory({hero, meters, image, navigate}) {
     fold(!compact);
     try { localStorage.setItem('maze-compact-lab', String(compact)); } catch {}
   });
+  const map=createCommandMap(make,button,navigate,open);
+  let miniature=false;
+  const switcher=button('obs-toggle','',()=>{miniature=!miniature;fold(false);});
   let compact = false;
   function fold(value) {
     compact=value;
     toggle.textContent=value?'Show lab model':'Hide lab model';
     toggle.setAttribute('aria-expanded',String(!value));
-    hero.classList.toggle('obs-expanded',!value);
-    stage.hidden=value;
+    switcher.textContent=miniature?'Interactive 3D map':'Blender miniature';
+    switcher.hidden=value;
+    hero.classList.toggle('obs-expanded',!value&&miniature);
+    stage.hidden=value||!miniature;
+    map.root.hidden=value||miniature;
   }
   try {compact=localStorage.getItem('maze-compact-lab')==='true';} catch {}
   const modal=make('dialog','obs-modal');
@@ -219,18 +225,24 @@ function createObservatory({hero, meters, image, navigate}) {
       if(modal.open)modal.close();
       if(page==='overview'){
         hero.querySelector('.mz-priority').before(stage);
-        hero.querySelector('.mz-page-bars')?.prepend(toggle);
+        const bars=hero.querySelector('.mz-page-bars');
+        if(bars){bars.before(map.root);bars.prepend(toggle,switcher);}
+        else hero.append(map.root);
         fold(compact);
       } else {
         hero.classList.remove('obs-expanded');
-        stage.remove();toggle.remove();
+        if(map.root.isConnected)map.save();
+        stage.remove();toggle.remove();switcher.remove();map.root.remove();
       }
     },
     update(next) {
       frame=next;
       meters.forEach((meter,i)=>shine(meter.querySelector('.mi-line'),next.gauges[i].share));
       if(active==='overview'){
-        if(!toggle.isConnected)hero.querySelector('.mz-page-bars')?.prepend(toggle);
+        const bars=hero.querySelector('.mz-page-bars');
+        if(bars&&!toggle.isConnected)bars.prepend(toggle,switcher);
+        if(bars&&map.root.nextElementSibling!==bars)bars.before(map.root);
+        map.update(next);
         for(const [b,i] of pins){
           const g=frame.gauges[i];
           b.lastChild.textContent=g.value;

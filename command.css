@@ -1,0 +1,64 @@
+#mz-hero .lab-map{
+  grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(330px,1fr);
+  border:1px solid var(--mz-line2);border-radius:18px;overflow:hidden;
+  color:var(--mz-text);background:var(--mz-panel-solid);font:500 .92rem/1.42 var(--mz-font,system-ui);
+  text-align:left;font-variant-numeric:tabular-nums;letter-spacing:normal
+}
+#mz-hero .lab-map[hidden]{display:none}
+.lab-map *{min-width:0;box-sizing:border-box}
+.lab-map [data-tone]{--signal:var(--mz-cyan)}
+.lab-map [data-tone=bad]{--signal:var(--mz-red)}
+.lab-map [data-tone=ok]{--signal:var(--mz-lime)}
+.lab-map [data-tone=warn]{--signal:var(--mz-amber)}
+.lab-map [data-tone=off]{--signal:var(--mz-muted)}
+#mz-hero .lab-scene{
+  color:#eafbff;background:radial-gradient(ellipse at 50% 47%,#183353,#0b1627 65%,#091120);
+  display:flex;flex-direction:column;justify-content:center;padding:12px 16px 10px
+}
+.lab-controls,.lab-actions,.lab-changes{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lab-controls b{font-size:1rem}
+.lab-controls span{margin-right:auto;font:700 .74rem monospace;color:#80eaff;border:1px solid #3d677f;padding:2px 5px;border-radius:6px}
+#mz-hero .lab-map button{border-radius:10px;border:1px solid #91b8e344;background:#b0d5ff09;cursor:pointer;color:inherit;font:inherit;padding:6px 10px;min-height:44px;line-height:1.35}
+#mz-hero .lab-controls button{font:600 1.28rem system-ui;width:44px;padding:0}
+#mz-hero .lab-map button:hover{border-color:currentColor}
+#mz-hero .lab-map button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.lab-scene canvas{display:block;width:100%;max-width:830px;align-self:center;aspect-ratio:720/250;cursor:grab;touch-action:pan-y;mask-image:linear-gradient(transparent,#000 8%,#000 94%,transparent)}
+.lab-scene canvas:active{cursor:grabbing}
+.lab-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#mz-hero .lab-choices button{display:grid;text-align:left;align-content:start;font-size:.86rem;overflow-wrap:anywhere;--mz-cyan:#86e6ff;--mz-muted:#b8cce3;--mz-red:#ff939e;--mz-amber:#ffd097;--mz-lime:#acfac0}
+#mz-hero .lab-choices button[aria-pressed=true]{border-color:var(--signal);background:color-mix(in srgb,var(--signal) 10%,transparent);box-shadow:inset 0 -2px var(--signal)}
+.lab-choices span{color:var(--signal)}
+.lab-choices small{color:#bed0e6;font-size:.78rem}
+.lab-scene>small{display:block;color:#b8cce3;font-size:.8rem;padding-top:9px}
+.lab-detail{align-self:center;padding:clamp(14px,2vw,26px);overflow-wrap:anywhere}
+.lab-detail>span,.lab-changes b{color:var(--mz-muted);font:600 .8rem/1.45 var(--mz-mono,monospace)}
+#mz-hero .lab-detail h2{color:inherit;font-size:1.42rem;margin:6px 0 0;line-height:1.25;letter-spacing:-.02em}
+.lab-detail>strong{display:block;font-size:1.08rem;color:var(--signal)}
+.lab-detail dl{margin:12px 0 8px}
+.lab-detail dl div{display:flex;flex-wrap:wrap;gap:2px 10px;padding:6px 0;border-top:1px solid var(--mz-line2)}
+.lab-detail dt,.lab-detail p{color:var(--mz-muted)}
+.lab-detail dd{margin:0 0 0 auto;font-weight:650;text-align:right}
+.lab-detail p{margin:0 0 12px}
+#mz-hero .lab-actions button{border-color:var(--mz-line2);font-weight:650}
+#mz-hero .lab-actions button:first-child{color:var(--mz-cyan);background:color-mix(in srgb,var(--mz-cyan) 9%,transparent)}
+.lab-changes{grid-column:1/-1;border-top:1px solid var(--mz-line2);padding:10px 16px;gap:4px 16px;font-size:.88rem}
+.lab-changes span{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-obs-still]):not([data-obs-idle]) .lab-choices button[aria-pressed=true]{animation:lab-signal 3s ease-in-out infinite alternate}
+  @keyframes lab-signal{to{box-shadow:inset 0 -2px var(--signal),0 0 14px color-mix(in srgb,var(--signal) 20%,transparent)}}
+}
+@media(max-width:990px){#mz-hero .lab-map{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:650px){
+  #mz-hero .lab-scene{padding:10px}
+  #mz-hero .lab-controls b{font-size:.88rem}
+  .lab-controls{gap:4px}
+  .lab-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #mz-hero .lab-choices button{padding:7px}
+  .lab-actions button{flex:auto}
+  .lab-detail dd{text-align:left;margin-left:0}
+  .lab-detail dl div{justify-content:space-between}
+}
+@media(max-width:370px){
+  .lab-controls span{display:none}
+  .lab-controls b{margin-right:auto}
+}
