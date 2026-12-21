@@ -36,6 +36,7 @@
 .rp-history .rp-player{box-shadow:inset 3px 0 var(--mz-cyan)}
 .rp-history .rp-head span{color:var(--mz-cyan)}
 .rp-history .im-reason:before{content:"Current alert";font-size:.8rem;color:var(--mz-muted)}
+.im-map .im-title span{flex:none;white-space:nowrap}
 .rp-history .im-title b:before{content:"Current · "}
 .rp-project{position:relative;max-width:400px;margin:auto}
 .rp-pulse{position:absolute;pointer-events:none;top:66%;left:40%;width:20%;height:2px;background:var(--pulse);transform:rotate(var(--angle));opacity:.88}
