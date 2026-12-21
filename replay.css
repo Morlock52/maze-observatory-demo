@@ -1,0 +1,61 @@
+.rp-outlook,.rp-player{color:var(--mz-text);background:var(--mz-panel-solid);font:500 .91rem/1.4 var(--mz-font,system-ui);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;container-type:inline-size}
+.rp-outlook{padding:16px;margin:14px 0;border:1px solid var(--mz-line2);border-radius:18px}
+.rp-outlook[hidden]{display:none!important}
+.rp-outlook *,.rp-player *{box-sizing:border-box;min-width:0}
+.rp-player{border-top:1px solid var(--mz-line2);padding:12px 16px}
+.rp-head,.rp-track,.rp-ranges{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rp-head{justify-content:space-between;margin-bottom:9px}
+.rp-head b{font-size:1rem;font-weight:700}
+.rp-head span{font:600 .8rem/1.4 var(--mz-mono,monospace);color:var(--mz-muted)}
+.rp-grid,.rp-lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:8px}
+.rp-outlook .rp-grid .rp-tile,.im-map .rp-player button,.im-map .rp-player select{
+  font:inherit;text-align:left;display:grid;align-content:start;color:var(--mz-text);background:color-mix(in srgb,var(--mz-cyan) 3%,var(--mz-panel-solid));
+  padding:10px;border-radius:10px;border:1px solid var(--mz-line2);cursor:pointer
+}
+.rp-outlook .rp-tile{--risk:var(--mz-cyan)}
+.rp-outlook [data-risk=bad]{--risk:var(--mz-red)}
+.rp-outlook [data-risk=off]{--risk:var(--mz-muted)}
+.rp-outlook [data-risk=warn]{--risk:var(--mz-amber)}
+.rp-outlook .rp-tile strong{display:block;font:700 1.13rem/1.5 var(--mz-font,system-ui)}
+.rp-outlook .rp-tile b{font-size:.84rem;color:var(--risk)}
+.rp-outlook .rp-grid button:is([aria-pressed=true],:hover){border-color:var(--risk);box-shadow:inset 0 -2px var(--risk)}
+.rp-outlook .rp-note,.im-map .rp-info{margin:9px 0 0;color:var(--mz-muted);font-size:.86rem}
+.rp-tile span,.rp-lane span{font-size:.83rem;color:var(--mz-muted)}
+.rp-tile svg,.rp-lane svg{height:30px;width:100%;display:block;color:var(--risk,var(--mz-cyan));margin:3px 0;overflow:visible}
+.rp-tile path,.rp-lane path{vector-effect:non-scaling-stroke;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round}
+.rp-lanes{grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0}
+.rp-lane{position:relative;display:grid;align-content:end;gap:1px;padding:5px 8px;background:color-mix(in srgb,var(--mz-cyan) 5%,transparent);border-radius:8px}
+.rp-lane:after{content:"";position:absolute;left:calc(8px + (100% - 16px) * var(--fraction,1));bottom:7px;height:30px;width:2px;background:var(--mz-text);opacity:.72}
+.im-map .rp-player button,.im-map .rp-player select{display:block;text-align:center;padding:6px 10px;min-height:44px;font-weight:650}
+.im-map .rp-player button[aria-pressed=true],.im-map .rp-track button:first-child{border-color:var(--mz-cyan);color:var(--mz-cyan)}
+.im-map .rp-player button:disabled{opacity:.6;cursor:default}
+.im-map .rp-player select{width:100%;margin-top:8px;text-align:left;text-overflow:ellipsis;font-size:.86rem}
+.rp-track input{flex:1;min-width:0;min-height:44px;padding:0;cursor:pointer;accent-color:var(--mz-cyan);background:transparent;border:none}
+.rp-ranges{gap:5px}
+.rp-ranges button{flex:1}
+.rp-history .rp-player{box-shadow:inset 3px 0 var(--mz-cyan)}
+.rp-history .rp-head span{color:var(--mz-cyan)}
+.rp-history .im-reason:before{content:"Current alert";font-size:.8rem;color:var(--mz-muted)}
+.rp-history .im-title b:before{content:"Current · "}
+.rp-project{position:relative;max-width:400px;margin:auto}
+.rp-pulse{position:absolute;pointer-events:none;top:66%;left:40%;width:20%;height:2px;background:var(--pulse);transform:rotate(var(--angle));opacity:.88}
+.rp-pulse:after{content:"";position:absolute;top:-2px;width:6px;height:6px;border-radius:50%;background:white;box-shadow:0 0 8px 2px var(--pulse)}
+.rp-unverified .rp-pulse{background:#98a6bb;opacity:.4}
+.rp-unverified .rp-pulse:after{display:none}
+.rp-path{font-size:.8rem;text-align:center;color:#c1d3e9}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-obs-still]):not([data-obs-idle]) .rp-pulse:after{animation:rp-flow 1.8s ease-in-out infinite}
+ html:not([data-obs-still]) .rp-tile svg{animation:rp-reveal .6s ease-out}
+ @keyframes rp-flow{from{left:0;opacity:0}25%,75%{opacity:1}to{left:95%;opacity:0}}
+ @keyframes rp-reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+}
+@container(max-width:560px){
+ .rp-lanes,.rp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .im-map .rp-player button{padding:6px 3px}
+ .rp-track,.rp-ranges{gap:4px}
+ .rp-tile span,.rp-lane span{font-size:.8rem}
+ .rp-outlook .rp-grid .rp-tile{padding:8px}
+ .rp-outlook .rp-tile strong{font-size:.96rem}
+}
+.rp-step,html[data-obs-still] .rp-action{display:none}
+html[data-obs-still] .rp-step{display:inline}

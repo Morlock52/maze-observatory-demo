@@ -138,6 +138,9 @@ function render(){
   setHeader();
   renderNas($('#nas-view'),nasDevices,'Fictional snapshot · 09:30',page);
   renderGauges();
+  const outlook=$('.rp-outlook');
+  outlook.hidden=page!=='overview';
+  if(!outlook.hidden)renderOutlook(outlook,sampleHistory());
   renderFeature();
   $('#history details').open=false;
   renderChart(6);
@@ -151,6 +154,22 @@ function comparison(title,items){
     '<div><strong>'+name+'</strong><b>'+v+'</b>'+rail(n)+'</div>').join('')+'</div></section>';
 }
 const impactSelection={};
+function sampleHistory(network=false){
+  const end=Date.UTC(2026,5,10,9,30)/1000;
+  const curve=fn=>Array.from({length:2017},(_,i)=>fn(i,2016-i));
+  const trend=(id,before)=>curve((i,ago)=>ago<72?trends[id][2][23-Math.floor(ago/3)]:before(i,ago));
+  const volumes=[{name:'Archive',key:'archive',reserve:100},{name:'Vault',key:'vault',reserve:200},{name:'Studio',key:'studio',reserve:64}];
+  const series={cpu:trend('overview',i=>Math.round(38+18*Math.sin(i/17))),
+    ram:trend('servers',i=>Math.round(59+7*Math.cos(i/19))),
+    failed:curve((i,a)=>a<5||a>=9&&a<=10?1:0),probes:curve(()=>28),
+    archive:trend('storage',(_,a)=>a<120?75:Math.round(106+(a-120)/144)),
+    vault:curve((_,a)=>960+a/72),studio:curve((_,a)=>180+a/144)};
+  const entries=network?[[50,'Secondary resolver timed out'],[40,'DNS probe recovered'],[20,'DNS timeout returned']]:
+    [[595,'Archive fell below reserve'],[50,'Marquee · Import queued'],[35,'Marquee · Worker restarted'],[20,'Airwave · Recording started'],[10,'Marquee · Import resumed']];
+  const events=entries.map(([m,text])=>({at:end-m*60,text,name:text.split(' · ')[0],tone:text.includes('resumed')?'ok':'warn'})).reverse();
+  return {end,series,host:'Studio',volumes,volume:volumes[0],demo:true,label:'Demo · 09:30',related:true,network,events,
+    bindings:[[end-604800,end,{archive:network?{Reader:false,Planner:true}:{Marquee:true,Airwave:true,Cinema:false}}]]};
+}
 function showImpact(i){
   const archive=nasDevices[0];
   const model=i===0?{
@@ -173,7 +192,7 @@ function showImpact(i){
       {name:'Planner',role:'Lookups at risk',tone:'warn',why:'Planner uses the secondary resolver for calendar sync. Check the last sync before reporting an outage.'}
     ]
   };
-  const map=incidentMap({...model,stamp:'Fictional snapshot · 09:30'},impactSelection);
+  const map=incidentMap({...model,history:sampleHistory(i===1),stamp:'Fictional snapshot · 09:30'},impactSelection);
   map.id='incident-impact';map.tabIndex=-1;
   const old=$('#incident-impact');
   if(old)old.replaceWith(map);else $('#feature').prepend(map);

@@ -52,3 +52,9 @@ Run `node command.test.cjs` to check reserve boundaries, failed probes, missing 
 ## Trace an incident
 
 In [Fix it](https://morlock52.github.io/maze-observatory-demo/#fix-it), select Archive capacity or DNS timeout. Rotate the model and select an application to follow its dependency. The path explains which operation is exposed, the available evidence and the next check. A write risk does not mean an outage. The examples are fictional.
+
+## Replay and early warnings
+
+On **Overview**, choose an early warning for a 24-hour trace and an explanation. A storage forecast uses the median of daily free-space changes and shows time to the current reserve. It requires at least four daily pairs and consistent positive consumption. A CPU or RAM projection appears only for a sustained rise toward 85% within 30 minutes. Probe warnings require comparable sample counts. These indicators are advisory and never trigger repairs.
+
+In **Fix it**, choose a window from 15 minutes to seven days, press **Play**, drag the slider or jump to a recorded event. **Latest** returns to the newest five-minute sample. The alert heading and app list stay current while the historical charts, cursor and model change together. Missing readings appear as gaps. A moving light marks the selected dependency, not measured traffic. With motion paused or reduced, **Step** advances by five minutes. All demo readings, paths and events are fictional.
